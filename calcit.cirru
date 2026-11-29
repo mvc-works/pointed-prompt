@@ -317,6 +317,15 @@
           :schema $ quote $ Fn Input
             -> $ Map Tag CssValue
             :generics Input
+            :open :decode
+          :tests $ [] $ %{} 'TestEntry (:name |accepts-map-rejects-other)
+            :code $ quote $ do
+              assert=
+                {} (:color :red) (:width 3)
+                normalize-custom-style $ {} (:color :red) (:width 3)
+              assert= "|Expected a custom style map" $ try (normalize-custom-style 42)
+                fn (message) message
+            :tags $ #{} :regression :unit
         'pattern-non-dimension-props $ %{} 'CodeEntry (:doc |)
           :code $ quote $ def pattern-non-dimension-props
             make-regex "|acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera" |i
