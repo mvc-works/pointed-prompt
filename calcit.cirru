@@ -298,7 +298,7 @@
           :schema $ quote $ Map Tag CssValue
         'make-regex $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn make-regex (pattern flags)
-            unsafe-coerce (new js/RegExp pattern flags) RegexHost
+            js-cast (new js/RegExp pattern flags) 'RegexHost
           :examples $ []
           :schema $ quote $ Fn String String (-> RegexHost) (:features :js-ffi)
         'normalize-custom-style $ %{} 'CodeEntry
