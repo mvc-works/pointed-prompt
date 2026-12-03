@@ -248,11 +248,10 @@
         'escape-html $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn escape-html (text)
             let
-                source $ unsafe-coerce text StringHost
-                escaped-quote $ .replaceText source "|\"" |&quot;
-                escaped-lt $ .replaceText (unsafe-coerce escaped-quote StringHost) |< |&lt;
-                escaped-gt $ .replaceText (unsafe-coerce escaped-lt StringHost) |> |&gt;
-              .replaceText (unsafe-coerce escaped-gt StringHost) &newline |&#13;&#10;
+                escaped-quote $ .replace (js-string text) "|\"" |&quot;
+                escaped-lt $ .replace (js-string escaped-quote) |< |&lt;
+                escaped-gt $ .replace (js-string escaped-lt) |> |&gt;
+              .replace (js-string escaped-gt) &newline |&#13;&#10;
           :examples $ []
           :schema $ quote $ Fn String (-> String) (:features :js-ffi)
         'font-code $ %{} 'CodeEntry (:doc |)
@@ -344,7 +343,7 @@
           :schema $ quote $ Fn (Map Tag CssValue) (-> String)
         'uppercase-replacement $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn uppercase-replacement (matched letter offset source)
-            .toUpperCase $ unsafe-coerce letter StringHost
+            .to-upper-case $ js-string letter
           :examples $ []
           :schema $ quote $ Fn String String Number String (-> String) (:features :js-ffi)
       :ns $ %{} 'NsEntry (:doc |)
