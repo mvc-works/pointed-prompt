@@ -238,7 +238,16 @@
           :schema $ quote Trait
         'dashed->camel $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dashed->camel (x)
-            .replaceRegex (unsafe-coerce x StringHost) dashed-letter-pattern uppercase-replacement
+            ffi/regex-replace-with x (js-cast dashed-letter-pattern 'ffi/RegExpHost)
+              fn (m)
+                match
+                  nth (:groups m) 0
+                  (:some maybe-letter)
+                    match maybe-letter
+                      (:some letter)
+                        .to-upper-case $ js-string letter
+                      (:none) (:text m)
+                  (:none) (:text m)
           :examples $ []
           :schema $ quote $ Fn String (-> String) (:features :js-ffi)
         'dashed-letter-pattern $ %{} 'CodeEntry (:doc |)
@@ -348,3 +357,4 @@
           :schema $ quote $ Fn String String Number String (-> String) (:features :js-ffi)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns pointed-prompt.util.styles
+          :require $ js-ffi.shared :as ffi
