@@ -26,7 +26,7 @@ clear-prompt!
 
 ### 当前工具链与使用者影响
 
-候选 0.0.40 使用正式 Calcit / `@calcit/procs` 0.58.2 和 JS FFI 0.2.37；已发布 0.0.39 配对 Calcit 0.57.0，0.0.38 配对 Calcit 0.53.0，0.0.37 配对 Calcit 0.52.0。升级后请同步依赖并重新生成 JS。 字符串转义与大小写使用受检 JsString，保留原 JavaScript 单次替换语义；正则替换仍保留一处宿主强转。
+候选 0.0.40 使用正式 Calcit / `@calcit/procs` 0.58.2 和 JS FFI 0.2.37；已发布 0.0.39 配对 Calcit 0.57.0，0.0.38 配对 Calcit 0.53.0，0.0.37 配对 Calcit 0.52.0。升级后请同步依赖并重新生成 JS。 字符串转义与大小写使用受检 JsString，保留原 JavaScript 单次替换语义；正则替换使用受检宿主能力与类型化回调，不再使用宿主强转。
 
 `prompt-at!`、`prompt-at-typed!`、`clear-prompt!` 会读写全局 Ref，`Fn` schema 声明了 `:state`（0.43.0 效果边界）。调用它们的函数也需要声明 `:state`，否则 0.42 会给出 `W_STATE_FEATURE_REQUIRED` 提示。
 
