@@ -1,7 +1,7 @@
 {
-  "version": "0.0.47",
+  "version": "0.0.48",
   "dependencies": {
-    "@calcit/procs": "0.62.0"
+    "@calcit/procs": "0.63.0"
   },
   "packageManager": "yarn@4.18.0",
   "devDependencies": {
