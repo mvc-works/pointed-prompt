@@ -312,15 +312,7 @@
         'normalize-custom-style $ %{} 'CodeEntry
           :doc "|Keep the public custom-style fallback for non-CSS values at the options boundary."
           :code $ quote $ defn normalize-custom-style (value)
-            if (map? value)
-              filter-map-kv value $ fn (raw-key item)
-                let
-                    key $ decode-map-as raw-key 'Tag
-                  match (try-decode-map-as item 'pointed-prompt.util.styles/CssValue)
-                    (:ok css) (MapEntryDecision :keep key css)
-                    (:err _)
-                      MapEntryDecision :keep key $ str item
-              raise "|Expected a custom style map"
+            if (map? value) (normalize-custom-style-map value) (raise "|Expected a custom style map")
           :examples $ []
           :schema $ quote $ Fn Input
             -> $ Map Tag CssValue
@@ -334,6 +326,22 @@
               assert= "|Expected a custom style map" $ try (normalize-custom-style 42)
                 fn (message) message
             :tags $ #{} :regression :unit
+        'normalize-custom-style-map $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn normalize-custom-style-map (m)
+            filter-map-kv m $ fn (raw-key item)
+              hint-fn $ Fn K V $ -> (MapEntryDecision Tag CssValue)
+              let
+                  key $ decode-map-as raw-key $ quote Tag
+                match
+                  try-decode-map-as item $ quote pointed-prompt.util.styles/CssValue
+                  (:ok css) (MapEntryDecision :keep key css)
+                  (:err _)
+                    MapEntryDecision :keep key $ str item
+          :examples $ []
+          :schema $ quote $ Fn (Map K V)
+            -> $ Map Tag CssValue
+            :generics K V
+            :open :decode
         'pattern-non-dimension-props $ %{} 'CodeEntry (:doc |)
           :code $ quote $ def pattern-non-dimension-props
             make-regex "|acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera" |i
