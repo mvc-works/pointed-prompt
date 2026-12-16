@@ -187,7 +187,7 @@
         'style-container $ %{} 'CodeEntry (:doc |)
           :code $ quote $ def style-container
             {} (:position :absolute) (:padding "|10px 12px")
-              :background-color $ hsl 0 0 30 0.9
+              :background-color $ hsl 0 0 30 $ Some 0.9
               :border $ str "|1px solid " $ hsl 0 0 30
               :width 240
               :border-radius |2px
@@ -281,14 +281,12 @@
           :examples $ []
           :schema $ quote $ Fn CssValue String (-> String) (:features :js-ffi)
         'hsl $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn hsl (h s l & more)
+          :code $ quote $ defn hsl (h s l alpha)
             let
-                a $
-                  first more
-                  , .unwrap-or 1
+                a $ .unwrap-or alpha 1
               str "|hsl(" h |, s |%, l |%, a "|)"
           :examples $ []
-          :schema $ quote $ Fn Number Number Number (& Number) (-> String)
+          :schema $ quote $ Fn Number Number Number (Option Number) (-> String)
         'layout-column $ %{} 'CodeEntry (:doc |)
           :code $ quote $ def layout-column
             {} (:display |flex) (:align-items |stretch) (:flex-direction |column)
