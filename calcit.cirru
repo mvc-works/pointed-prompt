@@ -13,7 +13,7 @@
         'listen! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn listen! ()
             browser/add-event-listener! |click $ fn (event)
-              hint-fn $ Fn browser/EventHost $ -> Unit
+              fn-type $ Fn browser/EventHost $ -> Unit
               let
                   mouse $ browser/mouse-event-host event
                 mouse .prevent-default!
@@ -21,7 +21,7 @@
                   [] (mouse :client-x) (mouse :client-y)
                   PromptOptions :style ({}) :placeholder |text... :initial | :textarea? $ > (browser/random) 0.5
                   fn (content)
-                    hint-fn $ Fn String $ -> Unit
+                    fn-type $ Fn String $ -> Unit
                     browser/console-log! content
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
@@ -327,7 +327,7 @@
         'normalize-custom-style-map $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn normalize-custom-style-map (m)
             filter-map-kv m $ fn (raw-key item)
-              hint-fn $ Fn K V $ -> (MapEntryDecision Tag CssValue)
+              fn-type $ Fn K V $ -> (MapEntryDecision Tag CssValue)
               let
                   key $ decode-map-as raw-key $ quote Tag
                 match
