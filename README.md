@@ -6,6 +6,8 @@ Pointed Prompt
 
 Previews http://r.tiye.me/mvc-works/pointed-prompt/ .
 
+Browse `calcit.cirru` online in <a href="https://repo.calcit-lang.org/calcit-viewer/?repo=mvc-works/pointed-prompt" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>.
+
 ### Usage
 
 ```cirru
@@ -26,7 +28,7 @@ clear-prompt!
 
 ### 当前工具链与使用者影响
 
-当前源码的 0.0.44 配对 Calcit 和 `@calcit/procs` **0.62.0-alpha.5**，JS-FFI 使用正式 tag `0.2.44`，请同步安装并重新生成 JS。提示框接口、输入和回调行为保持不变。
+当前源码的 0.0.56 配对 Calcit 和 `@calcit/procs` **0.79.0**，JS-FFI 使用正式 tag `0.2.55`，请同步安装并重新生成 JS。提示框接口、输入和回调行为保持不变。
 
 
 已发布的 0.0.43 配对 Calcit / `@calcit/procs` 0.62.0-alpha.4 和 JS FFI 0.2.42；已发布的 0.0.42 配对正式 Calcit / `@calcit/procs` 0.61.0 和 JS FFI 0.2.37；0.0.44 的配对版本见上方；请在对应 Git tag 发布后使用。已发布 0.0.41 配对 Calcit 0.60.1，0.0.40 配对 Calcit 0.58.2，0.0.39 配对 Calcit 0.57.0，0.0.38 配对 Calcit 0.53.0，0.0.37 配对 Calcit 0.52.0。升级后请同步依赖并重新生成 JS。 字符串转义与大小写使用受检 JsString，保留原 JavaScript 单次替换语义；正则替换使用受检宿主能力与类型化回调，不再使用宿主强转。

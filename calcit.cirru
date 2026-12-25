@@ -3,17 +3,15 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |pointed-prompt
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'pointed-prompt.app.main/main!) (:mode :js) (:reload-fn 'pointed-prompt.app.main/reload!) (:target :browser)
-      :feature-policy $ {}
-      :modules $ [] |js-ffi/
-      :type-slots $ {}
+    {} (:init-fn 'pointed-prompt.app.main/main!) (:reload-fn 'pointed-prompt.app.main/reload!) (:target :browser)
+      :modules $ []
   :files $ {}
     'pointed-prompt.app.main $ %{} 'FileEntry
       :defs $ {}
-        'listen! $ %{} 'CodeEntry (:doc |)
+        'listen! $ %{} 'CodeEntry
           :code $ quote $ defn listen! ()
             browser/add-event-listener! |click $ fn (event)
-              fn-type $ Fn browser/EventHost $ -> Unit
+              fn-type $ Fn browser/EventHost (-> Unit) (:features :state)
               let
                   mouse $ browser/mouse-event-host event
                 mouse .prevent-default!
@@ -23,34 +21,28 @@
                   fn (content)
                     fn-type $ Fn String $ -> Unit
                     browser/console-log! content
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (calcit.js/load-console-formatter!) (listen!) (println "|App Started") &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () (listen!) (println "|Code updated.") &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns pointed-prompt.app.main
-          :require
-            pointed-prompt.core :refer $ prompt-at-typed! PromptOptions clear-prompt!
-            js-ffi.browser :as browser
-            js-ffi.shared :as shared
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns pointed-prompt.app.main $ :require
+          pointed-prompt.core :refer $ prompt-at-typed! PromptOptions clear-prompt!
+          js-ffi.browser :as browser
+          js-ffi.shared :as shared
     'pointed-prompt.core $ %{} 'FileEntry
       :defs $ {}
-        '*box-root $ %{} 'CodeEntry (:doc |)
+        '*box-root $ %{} 'CodeEntry
           :code $ quote $ defref *box-root None
-          :examples $ []
           :schema $ quote $ Ref (Option browser/DomElementHost)
-        'PromptOptions $ %{} 'CodeEntry (:doc |)
+        'PromptOptions $ %{} 'CodeEntry
           :code $ quote $ defstruct PromptOptions (:textarea? Bool) (:placeholder String) (:initial String)
             :style $ Map Tag pointed-prompt.util.styles/CssValue
-          :examples $ []
           :schema $ quote StructDef
-        'clear-prompt! $ %{} 'CodeEntry (:doc |)
+        'clear-prompt! $ %{} 'CodeEntry
           :code $ quote $ defn clear-prompt! ()
             when (@*box-root .some?)
               let
@@ -63,9 +55,8 @@
                   duration $ - (shared/performance-now) created
                 when (> duration 100) (browser/element-remove! root)
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
-        'decode-options $ %{} 'CodeEntry (:doc |)
+        'decode-options $ %{} 'CodeEntry
           :code $ quote $ defn decode-options (raw)
             let
                 textarea? $ match (get raw :textarea?)
@@ -81,12 +72,10 @@
                   (:some value) (decode-map-as value 'String)
                   (:none) |
               PromptOptions :textarea? textarea? :style style :placeholder placeholder :initial initial
-          :examples $ []
           :schema $ quote $ Fn (Map Tag V) (-> PromptOptions) (:generics V)
-        'prompt-at! $ %{} 'CodeEntry (:doc |)
+        'prompt-at! $ %{} 'CodeEntry
           :code $ quote $ defn prompt-at! (position raw-options cb)
             prompt-at-typed! position (decode-options raw-options) cb
-          :examples $ []
           :schema $ quote $ Fn (List Number) (Map Tag V)
             Fn String $ -> Unit
             -> Unit
@@ -172,71 +161,62 @@
                   , .unwrap
                 , root
               browser/element-select! $ browser/selectable-element-host input-node
-          :examples $ []
           :schema $ quote $ Fn (List Number) PromptOptions
             Fn String $ -> Unit
             -> Unit
             :features :js-ffi :state
-        'style-close $ %{} 'CodeEntry (:doc |)
+        'style-close $ %{} 'CodeEntry
           :code $ quote $ def style-close
             {} (:margin-left 8) (:font-family "|Helvetica, sans-serif") (:font-size 24) (:font-weight 100)
               :color $ hsl 0 80 80
               :cursor :pointer
-          :examples $ []
           :schema $ quote $ Map Tag pointed-prompt.util.styles/CssValue
-        'style-container $ %{} 'CodeEntry (:doc |)
+        'style-container $ %{} 'CodeEntry
           :code $ quote $ def style-container
             {} (:position :absolute) (:padding "|10px 12px")
               :background-color $ hsl 0 0 30 $ Some 0.9
               :border $ str "|1px solid " $ hsl 0 0 30
               :width 240
               :border-radius |2px
-          :examples $ []
           :schema $ quote $ Map Tag pointed-prompt.util.styles/CssValue
-        'style-input $ %{} 'CodeEntry (:doc |)
+        'style-input $ %{} 'CodeEntry
           :code $ quote $ def style-input
             {} (:outline :none) (:font-family font-normal) (:line-height |20px) (:font-size 14) (:padding "|6px 8px") (:width |100%) (:border-radius |2px) (:border :none) (:height 28)
-          :examples $ []
           :schema $ quote $ Map Tag pointed-prompt.util.styles/CssValue
-        'style-submit $ %{} 'CodeEntry (:doc |)
+        'style-submit $ %{} 'CodeEntry
           :code $ quote $ def style-submit
             {} (:margin-left 8)
               :color $ hsl 200 80 80
               :cursor :pointer
               :font-size 14
               :font-family font-normal
-          :examples $ []
           :schema $ quote $ Map Tag pointed-prompt.util.styles/CssValue
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns pointed-prompt.core
-          :require
-            pointed-prompt.util.styles :refer $ hsl style->string normalize-custom-style layout-row layout-column layout-expand font-code font-normal
-            js-ffi.browser :as browser
-            js-ffi.shared :as shared
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns pointed-prompt.core $ :require
+          pointed-prompt.util.styles :refer $ hsl style->string normalize-custom-style layout-row layout-column layout-expand font-code font-normal
+          js-ffi.browser :as browser
+          js-ffi.shared :as shared
     'pointed-prompt.util.styles $ %{} 'FileEntry
       :defs $ {}
-        'CssValue $ %{} 'CodeEntry (:doc |)
+        'CssValue $ %{} 'CodeEntry
           :code $ quote $ defunion CssValue String Tag Number
-          :examples $ []
           :schema $ quote UnionDef
-        'RegexHost $ %{} 'CodeEntry (:doc |)
+        'RegexHost $ %{} 'CodeEntry
           :code $ quote $ deftrait RegexHost
             .test $ Fn pointed-prompt.util.styles/RegexHost String $ -> Bool
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'StringHost $ %{} 'CodeEntry (:doc |)
+        'StringHost $ %{} 'CodeEntry
           :code $ quote $ deftrait StringHost
             .replaceRegex $ Fn pointed-prompt.util.styles/StringHost pointed-prompt.util.styles/RegexHost
               Fn String String Number String $ -> String
               -> String
             .replaceText $ Fn pointed-prompt.util.styles/StringHost String String $ -> String
             .toUpperCase $ Fn pointed-prompt.util.styles/StringHost $ -> String
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} (:replaceRegex |replace) (:replaceText |replace) (:toUpperCase |toUpperCase)
           :schema $ quote Trait
-        'dashed->camel $ %{} 'CodeEntry (:doc |)
+        'dashed->camel $ %{} 'CodeEntry
           :code $ quote $ defn dashed->camel (x)
             ffi/regex-replace-with x (js-cast dashed-letter-pattern 'ffi/RegExpHost)
               fn (m)
@@ -248,70 +228,58 @@
                         .to-upper-case $ js-string letter
                       (:none) (:text m)
                   (:none) (:text m)
-          :examples $ []
           :schema $ quote $ Fn String (-> String) (:features :js-ffi)
-        'dashed-letter-pattern $ %{} 'CodeEntry (:doc |)
+        'dashed-letter-pattern $ %{} 'CodeEntry
           :code $ quote $ def dashed-letter-pattern (make-regex "|-([a-z])" |g)
-          :examples $ []
           :schema $ quote RegexHost
-        'escape-html $ %{} 'CodeEntry (:doc |)
+        'escape-html $ %{} 'CodeEntry
           :code $ quote $ defn escape-html (text)
             let
                 escaped-quote $ .replace (js-string text) "|\"" |&quot;
                 escaped-lt $ .replace (js-string escaped-quote) |< |&lt;
                 escaped-gt $ .replace (js-string escaped-lt) |> |&gt;
               .replace (js-string escaped-gt) &newline |&#13;&#10;
-          :examples $ []
           :schema $ quote $ Fn String (-> String) (:features :js-ffi)
-        'font-code $ %{} 'CodeEntry (:doc |)
+        'font-code $ %{} 'CodeEntry
           :code $ quote $ def font-code "|Source Code Pro, Menlo, Ubuntu Mono, Consolas, monospace"
-          :examples $ []
           :schema $ quote String
-        'font-normal $ %{} 'CodeEntry (:doc |)
+        'font-normal $ %{} 'CodeEntry
           :code $ quote $ def font-normal "|Hind, Helvatica, Arial, sans-serif"
-          :examples $ []
           :schema $ quote String
-        'get-style-value $ %{} 'CodeEntry (:doc |)
+        'get-style-value $ %{} 'CodeEntry
           :code $ quote $ defn get-style-value (x prop)
             match x
               (String text) text
               (Tag name) (to-string name)
               (Number size)
                 if (.test pattern-non-dimension-props prop) (str size) (str size |px)
-          :examples $ []
           :schema $ quote $ Fn CssValue String (-> String) (:features :js-ffi)
-        'hsl $ %{} 'CodeEntry (:doc |)
+        'hsl $ %{} 'CodeEntry
           :code $ quote $ defn hsl (h s l alpha)
             let
                 a $ .unwrap-or alpha 1
               str "|hsl(" h |, s |%, l |%, a "|)"
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (Option Number) (-> String)
-        'layout-column $ %{} 'CodeEntry (:doc |)
+        'layout-column $ %{} 'CodeEntry
           :code $ quote $ def layout-column
             {} (:display |flex) (:align-items |stretch) (:flex-direction |column)
-          :examples $ []
           :schema $ quote $ Map Tag CssValue
-        'layout-expand $ %{} 'CodeEntry (:doc |)
+        'layout-expand $ %{} 'CodeEntry
           :code $ quote $ def layout-expand
             {} (:flex 1) (:overflow :auto)
-          :examples $ []
           :schema $ quote $ Map Tag CssValue
-        'layout-row $ %{} 'CodeEntry (:doc |)
+        'layout-row $ %{} 'CodeEntry
           :code $ quote $ def layout-row
             {} (:display |flex) (:align-items |stretch) (:flex-direction |row)
-          :examples $ []
           :schema $ quote $ Map Tag CssValue
-        'make-regex $ %{} 'CodeEntry (:doc |)
+        'make-regex $ %{} 'CodeEntry
           :code $ quote $ defn make-regex (pattern flags)
             js-cast (calcit.js/new js/RegExp pattern flags) 'RegexHost
-          :examples $ []
           :schema $ quote $ Fn String String (-> RegexHost) (:features :js-ffi)
         'normalize-custom-style $ %{} 'CodeEntry
           :doc "|Keep the public custom-style fallback for non-CSS values at the options boundary."
           :code $ quote $ defn normalize-custom-style (value)
             if (map? value) (normalize-custom-style-map value) (raise "|Expected a custom style map")
-          :examples $ []
           :schema $ quote $ Fn Input
             -> $ Map Tag CssValue
             :generics Input
@@ -324,7 +292,7 @@
               assert= "|Expected a custom style map" $ try (normalize-custom-style 42)
                 fn (message) message
             :tags $ #{} :regression :unit
-        'normalize-custom-style-map $ %{} 'CodeEntry (:doc |)
+        'normalize-custom-style-map $ %{} 'CodeEntry
           :code $ quote $ defn normalize-custom-style-map (m)
             filter-map-kv m $ fn (raw-key item)
               fn-type $ Fn K V $ -> (MapEntryDecision Tag CssValue)
@@ -335,17 +303,15 @@
                   (:ok css) (MapEntryDecision :keep key css)
                   (:err _)
                     MapEntryDecision :keep key $ str item
-          :examples $ []
           :schema $ quote $ Fn (Map K V)
             -> $ Map Tag CssValue
             :generics K V
             :open :decode
-        'pattern-non-dimension-props $ %{} 'CodeEntry (:doc |)
+        'pattern-non-dimension-props $ %{} 'CodeEntry
           :code $ quote $ def pattern-non-dimension-props
             make-regex "|acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera" |i
-          :examples $ []
           :schema $ quote RegexHost
-        'style->string $ %{} 'CodeEntry (:doc |)
+        'style->string $ %{} 'CodeEntry
           :code $ quote $ defn style->string (styles)
             ->
               map-list-kv styles $ fn (k value)
@@ -354,13 +320,10 @@
                     v $ get-style-value value $ dashed->camel style-name
                   str style-name |: (escape-html v) |;
               join-string |
-          :examples $ []
           :schema $ quote $ Fn (Map Tag CssValue) (-> String)
-        'uppercase-replacement $ %{} 'CodeEntry (:doc |)
+        'uppercase-replacement $ %{} 'CodeEntry
           :code $ quote $ defn uppercase-replacement (matched letter offset source)
             .to-upper-case $ js-string letter
-          :examples $ []
           :schema $ quote $ Fn String String Number String (-> String) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns pointed-prompt.util.styles
-          :require $ js-ffi.shared :as ffi
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns pointed-prompt.util.styles $ :require (js-ffi.shared :as ffi)
